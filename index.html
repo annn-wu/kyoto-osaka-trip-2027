@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17365d">
+<title>京阪旅行 2027｜Five Days in Japan</title>
+<style>
+:root{--blue:#2f6df6;--navy:#16233b;--ink:#1f2a3d;--muted:#7a8699;--line:#e6ebf3;--bg:#f2f4f8;--chip:#eef3ff;--gold:#c6a66b;--green:#12a36a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+button,a{font:inherit}button{cursor:pointer}a{color:var(--blue);text-decoration:none}
+.wrap{width:min(760px,calc(100% - 28px));margin:auto}
+.hero{background:var(--navy);color:#fff;border-radius:22px;padding:22px 20px;margin:16px 0 16px;box-shadow:0 10px 30px rgba(22,35,59,.25)}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{border-radius:8px;padding:4px 11px;font-size:12px;font-weight:800;letter-spacing:.3px}
+.badge.b{background:var(--blue)}.badge.g{background:var(--green)}
+.hero h1{font-size:clamp(24px,6vw,32px);line-height:1.3;margin:16px 0 14px;font-weight:800}
+.hero-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.9}
+.hero-box a{color:#8fd8b5;font-weight:700}
+.hero-box b{color:#9ec3ff}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#3a465b;border-radius:30px;padding:9px 16px;font-size:14px;font-weight:700}
+.nav button.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.tip{background:#fff8e6;border-radius:12px;padding:10px 14px;font-size:13px;color:#6b5a2a;margin:0 0 14px}
+main{padding:0 0 60px}
+.page{display:none;animation:fade .25s ease}.page.active{display:block}
+@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.section-head{margin:4px 0 14px}
+.kicker{color:#8a97ab;font-size:11px;font-weight:800;letter-spacing:2px}
+h2{font-size:22px;margin:2px 0;color:var(--navy)}
+.desc{color:var(--muted);font-size:13px;margin:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:0;background:#e4e9f2;color:#3a465b;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700}
+.chip.active{background:var(--navy);color:#fff}
+.toolbar{display:flex;gap:8px;margin:0 0 14px}
+.tool-btn{border:1px solid var(--line);background:#fff;color:var(--blue);border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700}
+.day-block{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 16px 8px;margin:0 0 16px;box-shadow:0 4px 16px rgba(22,35,59,.05)}
+.day-title h3{font-size:18px;margin:0;color:var(--navy);line-height:1.45}
+.day-title p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.dtag{display:inline-block;margin:8px 0 4px;border-radius:6px;padding:2px 10px;font-size:12px;font-weight:700}
+.dtag.red{background:#fde8e8;color:#d23b3b}.dtag.blue{background:var(--chip);color:var(--blue)}.dtag.gold{background:#f6ecd8;color:#8a6a2c}
+.day-summary{font-size:13px;color:#56657c;margin:8px 0 12px}
+.event-list{margin:0}
+.event{border-top:1px solid var(--line)}
+.event summary{list-style:none;cursor:pointer;padding:14px 0;display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:10px}
+.event summary::-webkit-details-marker{display:none}
+.time{font-size:12px;color:var(--blue);font-weight:800;background:var(--chip);border:1px solid #d3e0fb;padding:5px 4px;border-radius:7px;text-align:center}
+.event-name{font-size:15px;font-weight:800;color:var(--ink);line-height:1.45}
+.event-place{font-size:12px;color:var(--muted);margin-top:2px;display:block}
+.tag{display:inline-block;margin-left:6px;border-radius:6px;padding:0 7px;background:#f6ecd8;color:#8a6a2c;font-size:11px;font-weight:700;vertical-align:1px}
+.event.new .time{background:#fbf3e2;border-color:#ecd9ae;color:#8a6a2c}
+.toggle{font-size:11px;font-weight:700;color:var(--blue);border:1px dashed #9db9ee;border-radius:7px;padding:4px 8px;white-space:nowrap;background:#f7faff}
+.toggle:before{content:"查看須知 →"}
+.event[open] .toggle:before{content:"收合 ↑"}
+.event-detail{margin:0 0 14px;padding:14px;background:#f8faff;border:1px solid #e4ecfa;border-radius:12px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.detail{font-size:13px}
+.detail b{display:block;color:#5a6f8f;font-size:11px;margin-bottom:2px}
+.detail.full{grid-column:1/-1}
+.detail p{margin:0;color:#43546a}
+.pending{color:#a07a38!important}
+.map-link{display:inline-flex;margin-top:12px;background:var(--green);color:#fff;padding:7px 13px;border-radius:8px;font-size:12px;font-weight:700}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin:0 0 16px}
+.panel h3{color:var(--navy);margin:0 0 12px}
+.cards{display:grid;grid-template-columns:1fr;gap:12px}
+.info-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}
+.panel .info-card{background:#f8faff}
+.info-card h4{margin:6px 0 6px;color:var(--navy)}
+.info-card p{font-size:13px;color:#63748a;margin:4px 0}
+.pill{display:inline-block;border-radius:6px;padding:2px 9px;background:var(--chip);color:var(--blue);font-size:11px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--chip);color:var(--navy)}
+.table-scroll{overflow-x:auto}
+.notice-list{padding-left:20px;margin:0}
+.notice-list li{padding:7px 0;color:#52647a;font-size:14px}
+.notice-list b{color:var(--navy)}
+.footer{background:var(--navy);color:#cfd9ea;padding:26px 0;font-size:12px}
+.footer strong{font-size:15px;color:#fff}
+.checklist{list-style:none;padding:0;margin:0}
+.checklist li{padding:8px 0 8px 26px;position:relative;font-size:14px;color:#52647a;border-bottom:1px dashed var(--line)}
+.checklist li:last-child{border-bottom:0}
+.checklist li:before{content:"☐";position:absolute;left:0;color:var(--blue);font-size:16px}
+.checklist b{color:var(--navy)}
+.sub{font-size:13px;font-weight:800;color:var(--blue);margin:16px 0 4px;letter-spacing:.5px}
+.sub:first-of-type{margin-top:0}
+.more{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#f8faff}
+.more summary{cursor:pointer;font-weight:700;color:var(--blue);font-size:14px}
+.wish{background:#fff8ec;border:1px solid #f0dfb8;border-radius:14px;padding:14px 14px 6px;margin:6px 0 12px}
+.wish h4{margin:0 0 8px;font-size:14px;color:#7a5a1c}
+.wish-item{border-top:1px dashed #ead9ae;padding:10px 0}
+.wish-item:first-of-type{border-top:0;padding-top:0}
+.wish-item b{color:var(--navy);font-size:14px}
+.wish-item .area{display:inline-block;margin-left:6px;border-radius:6px;padding:0 8px;background:#f6ecd8;color:#8a6a2c;font-size:11px;font-weight:700}
+.wish-item p{margin:3px 0;font-size:13px;color:#5d6b80}
+.wish-item a{font-size:12px;font-weight:700}
+@media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.detail-grid{grid-template-columns:1fr}.detail.full{grid-column:auto}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="hero">
+  <div class="badges"><span class="badge b">5 DAYS TRAVEL GUIDE</span><span class="badge g">GOOGLE 地圖＋交通全覽</span></div>
+  <h1>京都 × 大阪 五天四夜<br>自由行手冊</h1>
+  <div class="hero-box">
+   ✈️ <b>航班：</b>去程 CI166 2/24 10:45 抵關西｜回程 CI177 2/28，抵高雄 22:45（16:00 飯店集合送機）<br>
+   🏨 <b>大阪住宿（2/24–2/28）：</b>大阪雷本酒店 <a href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E9%9B%B7%E6%9C%AC%E9%85%92%E5%BA%97+Osaka" target="_blank" rel="noopener">🟢 地圖導航</a><br>
+   🚐 <b>D2 包車：</b>14 人座 ¥75,000／10H｜👥 11 位旅人
+  </div>
+</header>
+
+<nav class="nav" aria-label="網站導覽">
+  <button class="active" data-page="itinerary">📅 每日行程</button>
+  <button data-page="osaka">🏙 大阪</button>
+  <button data-page="kyoto">⛩ 京都</button>
+  <button data-page="hot">☕ 人氣咖啡餐廳</button>
+  <button data-page="food">🍜 美食購物</button>
+  <button data-page="transport">🚌 交通與接駁</button>
+  <button data-page="notes">📝 行前提醒</button>
+</nav>
+</div>
+
+<main class="wrap">
+
+<section id="itinerary" class="page active">
+ <div class="section-head">
+  <div><div class="kicker">THE JOURNEY</div><h2>每日行程</h2>
+   <p class="desc">依時間順序安排；金色時間標籤為新加入的點位。</p></div>
+ </div>
+ <div class="tip">💡 提示：點擊任意行程方塊，即可開啟詳細介紹、地圖導航與注意事項。</div>
+ <div class="chips" id="chips"></div>
+ <div class="toolbar">
+  <button class="tool-btn" id="expandAll">＋ 全部展開</button>
+  <button class="tool-btn" id="collapseAll">－ 全部收合</button>
+ </div>
+ <div id="days"></div>
+</section>
+
+<section id="osaka" class="page">
+ <div class="section-head"><div><div class="kicker">CITY GUIDE</div>
+  <h2>大阪 Osaka</h2><p class="desc">市場、神社、商店街與北區散策。</p></div></div>
+ <div class="cards">
+  <div class="info-card"><span class="pill">D1</span><h4>黑門市場</h4><p>海鮮、熟食、水果與小吃；D1 午餐。</p><p>價格偏觀光化，先逛再買。</p><a href="https://www.google.com/maps/search/?api=1&query=Kuromon+Ichiba+Market+Osaka" target="_blank" rel="noopener">Google Maps ↗</a></div>
+  <div class="info-card"><span class="pill">D1</span><h4>難波八阪神社</h4><p>獅子殿拍照、參拜。</p><p>黑門市場→神社：Metro／計程車約 10–15 分（估算）。</p><a href="https://www.google.com/maps/search/?api=1&query=Namba+Yasaka+Shrine" target="_blank" rel="noopener">Google Maps ↗</a></div>
+  <div class="info-card"><span class="pill">D1 想吃清單</span><h4>HARBS 心齋橋 PARCO 店（3F）</h4><p>蛋糕與水果千層；與心齋橋站南改札直結。</p><p>第三方資料顯示 11:00–20:00，以官方為準。</p><a href="https://www.google.com/maps/search/?api=1&query=HARBS+Shinsaibashi+PARCO+Osaka" target="_blank" rel="noopener">Google Maps ↗</a></div>
+  <div class="info-card"><span class="pill">D1 · D5</span><h4>心齋橋筋商店街</h4><p>藥妝、服飾、伴手禮購物。</p><a href="https://www.google.com/maps/search/?api=1&query=Shinsaibashi-suji+Shopping+Street+Osaka" target="_blank" rel="noopener">Google Maps ↗</a></div>
+  <div class="info-card"><span class="pill">D1</span><h4>道頓堀・戎橋</h4><p>黃昏到夜景最好看，拍照散步。</p><a href="https://www.google.com/maps/search/?api=1&query=Dotonbori+Osaka" target="_blank" rel="noopener">Google Maps ↗</a></div>
+  <div class="info-card"><span class="pill">D1 晚餐</span><h4>SUKIYAKI FUJIMOTO</h4><p>19:00 壽喜燒，11 人務必先訂位。</p><a href="https://www.google.com/maps/place/SUKIYAKI+FUJIMOTO/@34.674759,135.4915024,17z/data=!4m6!3m5!1s0x6000e7007b3830e9:0x8dfe8636de6cf436!8m2!3d34.674759!4d135.496266!16s%2Fg%2F11y3_629nb" target="_blank" rel="noopener">Google Maps ↗</a></div>
+  <div class="info-card"><span class="pill">D3 意願者</span><h4>勝尾寺（箕面）</h4><p>勝運達摩寺，8:00–17:00，入山料成人 ¥500。</p><p>箕面萱野站搭阪急巴士約 20 分、單程 ¥800（班次需查官方）。</p><a href="https://www.google.com/maps/search/?api=1&query=Katsuoji+Temple+Minoh" target="_blank" rel="noopener">Google Maps ↗</a></div>
+  <div class="info-card"><span class="pill">D3</span><h4>中崎町</h4><p>復古小巷、咖啡店與雜貨小店。</p><p>小店營業日不固定，需先查。</p><a href="https://www.google.com/maps/search/?api=1&query=Nakazakicho+Osaka" target="_blank" rel="noopener">Google Maps ↗</a></div>
+  <div class="info-card"><span class="pill">D3 新增</span><h4>天神橋筋商店街</h4><p>日本最長商店街之一（約 2.6 公里）。</p><p>由北往南逛，不用走完。</p><a href="https://www.google.com/maps/search/?api=1&query=Tenjinbashisuji+Shopping+Street+Osaka" target="_blank" rel="noopener">Google Maps ↗</a></div>
+  <div class="info-card"><span class="pill">D3 備案</span><h4>大阪天滿宮</h4><p>學問之神；時間不足可略過。</p><a href="https://www.google.com/maps/search/?api=1&query=Osaka+Tenmangu+Shrine" target="_blank" rel="noopener">Google Maps ↗</a></div>
+  <div class="info-card"><span class="pill">D3 選擇性</span><h4>蟹かに城</h4><p>日本橋站附近螃蟹料理，全包廂，預算約 ¥10,000／人。</p><p>想吃的人先報名，一起訂位。</p><a href="https://www.google.com/maps/search/?api=1&query=Kani+Kani+Jo+Nihonbashi+2-6-15+Osaka" target="_blank" rel="noopener">Google Maps ↗</a></div>
+ </div>
+</section>
+
+<section id="kyoto" class="page">
+ <div class="section-head"><div><div class="kicker">CITY GUIDE</div>
+  <h2>京都 Kyoto</h2><p class="desc">北部海灣風景、東山歷史街區、錦市場與抹茶採買。</p></div></div>
+ <div class="cards">
+  <div class="info-card"><span class="pill">D2</span><h4>伊根舟屋</h4><p>海灣散步、拍照；可視船班搭遊覽船。</p><p>漁村為居民生活區，勿擅闖私人空間。</p><a href="https://www.google.com/maps/search/?api=1&query=Ine+Funaya+Kyoto" target="_blank" rel="noopener">Google Maps ↗</a></div>
+  <div class="info-card"><span class="pill">D2</span><h4>天橋立</h4><p>展望台、纜車及午餐。</p><p>需先決定 View Land 或傘松公園。</p><a href="https://www.google.com/maps/search/?api=1&query=Amanohashidate+View+Land" target="_blank" rel="noopener">Google Maps ↗</a></div>
+  <div class="info-card"><span class="pill">D2</span><h4>美山町茅葺之里</h4><p>傳統茅草屋聚落散步與拍照。</p><p>冬季留意積雪、路況及日照時間。</p><a href="https://www.google.com/maps/search/?api=1&query=Miyama+Kayabuki+no+Sato" target="_blank" rel="noopener">Google Maps ↗</a></div>
+  <div class="info-card"><span class="pill">D4</span><h4>清水寺</h4><p>08:30 早晨人少，參觀本堂、清水舞台。</p><p>官方資訊通常 06:00 開門，閉門時間依季節及活動變動。</p><a href="https://www.google.com/maps/search/?api=1&query=Kiyomizu-dera+Kyoto" target="_blank" rel="noopener">Google Maps ↗</a></div>
+  <div class="info-card"><span class="pill">D4 新增</span><h4>GOKAGO</h4><p>依地圖座標位於清水寺與三年坂之間。</p><p class="pending">類型、地址與營業時間待確認。</p><a href="https://www.google.com/maps/place/GOKAGO/@34.845369,135.4752059,11z/data=!4m6!3m5!1s0x60010993585385fb:0x8ab6b1790a1097d6!8m2!3d34.9956509!4d135.7818524!16s%2Fg%2F11kk131yj5" target="_blank" rel="noopener">Google Maps ↗</a></div>
+  <div class="info-card"><span class="pill">D4</span><h4>清水坂・三年坂・二年坂</h4><p>石板街道、甜點、陶器與伴手禮。</p><p>坡道與階梯多，建議穿防滑鞋。</p><a href="https://www.google.com/maps/search/?api=1&query=Sannenzaka+Ninenzaka+Kyoto" target="_blank" rel="noopener">Google Maps ↗</a></div>
+    <div class="info-card"><span class="pill">D4</span><h4>祇園・花見小路／祇園白川</h4><p>傳統街區散步。</p><p>尊重私人道路及禁止攝影標示。</p><a href="https://www.google.com/maps/search/?api=1&query=Hanamikoji+Gion+Kyoto" target="_blank" rel="noopener">Google Maps ↗</a></div>
+    <div class="info-card"><span class="pill">D4</span><h4>錦市場</h4><p>京都的廚房，邊逛邊吃小吃，多數店家傍晚前收店。</p><a href="https://www.google.com/maps/search/?api=1&query=Nishiki+Market+Kyoto" target="_blank" rel="noopener">Google Maps ↗</a></div>
+  <div class="info-card"><span class="pill">D4 新增</span><h4>丸久小山園 西洞院店・茶房「元庵」</h4><p>京町家茶房，抹茶甜點與茶品；茶房約 10 席，11 人需拆桌。</p><p>商店 9:30–18:00、茶房 10:30–17:00（L.O.）；休每週三、每月第三週二（官方公告）。</p><a href="https://www.google.com/maps/search/?api=1&query=Marukyu+Koyamaen+Nishinotoin+Sabo+Moto-an" target="_blank" rel="noopener">Google Maps ↗</a></div>
+  <div class="info-card"><span class="pill">D4 新增</span><h4>Yugen</h4><p>錦市場南側一帶的茶飲店，主打抹茶／焙茶拿鐵，可挑選陶碗。</p><p class="pending">營業時間待確認；建議 17:00 前抵達。</p><a href="https://www.google.com/maps/search/?api=1&query=Yugen+Nishiki+Market+Kyoto" target="_blank" rel="noopener">Google Maps ↗</a></div>
+  <div class="info-card"><span class="pill">D4</span><h4>京都車站</h4><p>晚餐與最後採買（伊勢丹、Porta、茶店），之後 20:30 搭 JR 回大阪。</p><p>茶店可留意中村藤吉京都站店，熱門時段可能排隊。</p><a href="https://www.google.com/maps/search/?api=1&query=Kyoto+Station" target="_blank" rel="noopener">Google Maps ↗</a></div>
+ </div>
+</section>
+
+<section id="hot" class="page">
+ <div class="section-head"><div><div class="kicker">LOCAL FAVORITES</div>
+  <h2>大阪・京都 人氣咖啡廳＆餐廳</h2><p class="desc">供大家自由安排時參考；已排進行程的店（HARBS、丸久小山園、蟹かに城等）不重複列出。</p></div></div>
+ <div class="tip">💡 11 人同行：熱門店常需排隊且座位少，建議分 2–3 組入座；營業日與時間以官方為準，下方未標示的皆為待確認。</div>
+ <div class="chips" id="hotChips"></div>
+ <div class="cards" id="hotList"></div>
+</section>
+
+<section id="food" class="page">
+ <div class="section-head"><div><div class="kicker">TASTE & SHOPPING</div>
+  <h2>美食・購物清單</h2><p class="desc">依 Excel 必買清單整理，實際庫存與店家資訊以現場為準。</p></div></div>
+ <div class="panel"><h3>🍽 美食安排</h3>
+  <div class="cards">
+   <div class="info-card"><span class="pill">D1 午餐</span><h4>黑門市場</h4><p>邊逛邊吃海鮮、串燒、水果。</p></div>
+   <div class="info-card"><span class="pill">D1 晚餐</span><h4>SUKIYAKI FUJIMOTO 壽喜燒</h4><p>19:00，11 人務必先訂位。</p><p><a href="https://www.google.com/maps/place/SUKIYAKI+FUJIMOTO/@34.674759,135.4915024,17z/data=!4m6!3m5!1s0x6000e7007b3830e9:0x8dfe8636de6cf436!8m2!3d34.674759!4d135.496266!16s%2Fg%2F11y3_629nb" target="_blank" rel="noopener">Google Maps ↗</a></p></div>
+   <div class="info-card"><span class="pill">D2</span><h4>伊根／天橋立午餐</h4><p>餐食自理；依當日停留時間與店家營業狀況安排。</p></div>
+   <div class="info-card"><span class="pill">D2 晚餐</span><h4>燒肉（店家待定）</h4><p>19:00 用餐較彈性；11 人先訂位。</p></div>
+   <div class="info-card"><span class="pill">D3 午餐</span><h4>梅田一帶</h4><p>13:30 兩組在梅田會合後用餐，自行分組。</p></div>
+   <div class="info-card"><span class="pill">D3 晚餐（選擇性）</span><h4>蟹かに城</h4><p>全包廂螃蟹料理，預算約 ¥10,000／人；想吃的人先報名，一起訂位。</p></div>
+   <div class="info-card"><span class="pill">D4 午餐</span><h4>京都東山（自理）</h4><p>京料理、湯豆腐、蕎麥麵；11 人建議事先訂位或拆桌。</p></div>
+   <div class="info-card"><span class="pill">D4 下午茶</span><h4>元庵・Yugen・錦市場</h4><p>錦市場小吃、元庵抹茶甜點（茶房約10席，需拆桌）、YUGEN 抹茶飲品。</p></div>
+   <div class="info-card"><span class="pill">D4 晚餐</span><h4>京都站（自理）</h4><p>搭 20:30 JR 返回前用餐。</p></div>
+   <div class="info-card"><span class="pill">想吃清單</span><h4>各日下方</h4><p>HARBS PARCO、Dekasan、grenier 梅田、Grill Lamp-tei、月盜、關東煮，詳見每日行程下方。</p></div>
+  </div>
+ </div>
+ <div class="panel"><h3>⚠️ 2027 年免稅新制（先看這個）</h3>
+  <p style="font-size:14px;color:#52647a;margin:0">日本自 2026/11/1 起改為「退稅制」：我們 2027/2 出發，結帳時<b>要先付含稅價</b>，回程在機場辦理退稅並可能需出示商品，所以 2/28 離境要預留機場時間。依公開資料，免稅門檻為單店 ¥5,000 以上，且不再需要封裝袋；細節與辦理流程以日本官方公告及關西機場說明為準。出發前再確認。</p>
+ </div>
+ <div class="panel"><h3>🏬 百貨・商場評比</h3>
+  <p class="desc" style="margin-bottom:10px">★ 為依行程順路度與購物類型的編輯參考評比，非官方評分；營業時間待確認。</p>
+  <div class="table-scroll"><table>
+   <thead><tr><th>店家</th><th>區域</th><th>適合買什麼</th><th>行程順路</th><th>評比</th></tr></thead>
+   <tbody>
+    <tr><td>大丸心齋橋店</td><td>心齋橋</td><td>時尚、美妝、伴手禮</td><td>D1 逛心齋橋筋時最順路</td><td>★★★★</td></tr>
+    <tr><td>高島屋大阪店</td><td>難波（南海難波站旁）</td><td>1932 年建築的老牌百貨，美食與伴手禮</td><td>D1 難波八阪神社後、D5 最後採買</td><td>★★★★</td></tr>
+    <tr><td>NAMBA PARKS</td><td>難波</td><td>購物中心，3F 有 HARBS</td><td>D1 難波八阪神社旁（備案）</td><td>★★★★</td></tr>
+    <tr><td>阪急梅田本店</td><td>梅田</td><td>大型百貨：精品、甜點與伴手禮</td><td>D3 梅田集合後</td><td>★★★★★</td></tr>
+    <tr><td>大丸梅田店</td><td>梅田（大阪站南）</td><td>時尚、美食；6F 有 HARBS</td><td>D3 梅田集合後</td><td>★★★★</td></tr>
+    <tr><td>Bic Camera 難波／Yodobashi 梅田</td><td>難波／梅田</td><td>電器、美容家電、藥妝</td><td>D3 梅田、D5 難波</td><td>★★★★</td></tr>
+    <tr><td>京都高島屋</td><td>四条河原町</td><td>丸久小山園、和菓子與京都伴手禮</td><td>D4 備案（改去元庵與錦市場）</td><td>★★★★★</td></tr>
+    <tr><td>大丸京都店</td><td>四条高倉</td><td>百貨、美食；3F 有 HARBS</td><td>D4 河原町時段，備案</td><td>★★★★</td></tr>
+    <tr><td>伊勢丹京都（京都車站）</td><td>京都站</td><td>伴手禮、百貨、餐廳</td><td>D4 晚餐與採買（京都站）</td><td>★★★★</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+ <div class="panel"><h3>💊 藥妝店評比</h3>
+  <p class="desc" style="margin-bottom:10px">價格感★越多越便宜；各店價格與折扣常變動，同一條街可多家比價。</p>
+  <div class="table-scroll"><table>
+   <thead><tr><th>藥妝店</th><th>特色</th><th>價格感</th><th>折扣／備註</th><th>最順路</th></tr></thead>
+   <tbody>
+    <tr><td>大國藥妝 Daikoku Drug</td><td>大阪起家，日常價格偏低，營業到較晚</td><td>★★★★★</td><td>心齋橋筋一帶分店多；常有特價日。</td><td>D1 心齋橋筋、D5</td></tr>
+    <tr><td>唐吉訶德 Don Quijote</td><td>零食、雜貨、一次買齊；道頓堀店營業時間長</td><td>★★★★</td><td>觀光客商品常較便宜，單筆 ¥10,000 起有約 5% 折價券；道頓堀店價格偏觀光客取向，未必最低。</td><td>D1 道頓堀、D5 難波</td></tr>
+    <tr><td>松本清 Matsumoto Kiyoshi</td><td>美妝、保養品類最齊全</td><td>★★★</td><td>折價券分級約 3%（¥10,000）／5%（¥30,000）／7%（¥50,000）；心齋橋店約 10:00–22:00。</td><td>D1 心齋橋筋</td></tr>
+    <tr><td>Kokumin（コクミン）</td><td>偏中高價位品牌、資生堂等專櫃；心齋橋筋店有多語言店員</td><td>★★★</td><td>難波 CITY B2F 也有分店。</td><td>D5 難波</td></tr>
+    <tr><td>Sundrug／Tsuruha（鶴羽）</td><td>道頓堀、心齋橋一帶分店多</td><td>需現場比價</td><td>常見折價券約 3–7%；Tsuruha 戎橋店位於道頓堀，部分店有中文服務。</td><td>D1 道頓堀</td></tr>
+   </tbody>
+  </table></div>
+  <p class="desc" style="margin-top:10px">💡 實用做法：保養彩妝到松本清或 Kokumin，零食雜貨到唐吉訶德，日常用品先到大國藥妝比價。機場內店家常較市區貴，建議市區買完。</p>
+ </div>
+ <div class="panel"><h3>🛍 必買清單</h3>
+  <div class="table-scroll"><table>
+   <thead><tr><th>區域</th><th>類別</th><th>推薦品項</th><th>選購提醒</th><th>安排</th></tr></thead>
+   <tbody>
+    <tr><td>大阪</td><td>伴手禮</td><td>Pablo 起司塔／大阪限定甜點</td><td>確認常溫或冷藏；冷藏品最後買。</td><td>D1／D3／D5</td></tr>
+    <tr><td>大阪</td><td>零食</td><td>Grand Calbee／大阪限定零食</td><td>注意保存期限與行李空間。</td><td>D1／D3／D5</td></tr>
+    <tr><td>大阪</td><td>藥妝</td><td>合利他命、眼藥水、面膜、防曬</td><td>比價並確認成分、數量及托運規範。</td><td>D1／D3</td></tr>
+    <tr><td>大阪</td><td>電器</td><td>吹風機、美容家電、耳機</td><td>確認 100V 電壓、插頭、海外保固及退稅。</td><td>D3</td></tr>
+    <tr><td>京都</td><td>甜點</td><td>生八橋、抹茶餅乾、茶糖</td><td>生菓子注意賞味期限。</td><td>D4／D5</td></tr>
+    <tr><td>京都</td><td>茶葉</td><td>抹茶、煎茶、焙茶（含丸久小山園）</td><td>確認產地、等級、容量與保存方式；抹茶開封後建議冷藏並盡早飲用。</td><td>D4</td></tr>
+    <tr><td>京都</td><td>茶具</td><td>清水燒茶碗、急須、茶海</td><td>檢查釉面、壺嘴、濾網與包裝；易碎品手提。</td><td>D4</td></tr>
+    <tr><td>京都</td><td>醃漬物</td><td>京漬物</td><td>確認冷藏需求與保存期限。</td><td>D4</td></tr>
+    <tr><td>伊根／天橋立</td><td>地方伴手禮</td><td>海產加工品、舟屋周邊小物</td><td>確認常溫攜帶及台灣入境規範。</td><td>D2</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section id="transport" class="page">
+ <div class="section-head"><div><div class="kicker">GETTING AROUND</div>
+  <h2>交通與費用</h2><p class="desc">依行程整理；票價與班次以官方公告為準。</p></div></div>
+ <div class="panel"><h3>交通安排總覽</h3>
+  <div class="table-scroll"><table>
+   <thead><tr><th>項目</th><th>時間</th><th>路線／方式</th><th>費用</th><th>確認事項</th></tr></thead>
+   <tbody>
+    <tr><td>機場接機</td><td>2/24 11:30</td><td>關西機場→飯店，包車</td><td>已安排</td><td>航班延誤等待、司機聯絡、行李件數、飯店下車點。</td></tr>
+    <tr><td>D2 北部包車</td><td>2/25 08:00–18:00</td><td>伊根→天橋立→美山→大阪，14 人座</td><td>¥75,000／10H</td><td>10H 起算、超時、過路、停車、司機餐費、雪胎／雪鏈及取消政策。</td></tr>
+    <tr><td>D3 勝尾寺</td><td>2/26 08:00 起（意願者）</td><td>御堂筋線→箕面萱野→阪急巴士約20分；備案計程車約20分</td><td>巴士單程 ¥800／人</td><td>班次少、不收現金（需 ICOCA）；11人可能一班坐不下，備案計程車分3台（每台約 ¥3,000–4,000，估算）。</td></tr>
+    <tr><td>D3 北區→日本橋</td><td>2/26 下午</td><td>谷町線至天神橋筋六丁目；南森町站搭堺筋線到日本橋</td><td>依區間</td><td>預留轉乘與集合時間。</td></tr>
+    <tr><td>大阪市區</td><td>D1／D3／D5</td><td>大阪 Metro／步行／計程車</td><td>依區間</td><td>11 人可分 2–3 台計程車；確認集合出口。</td></tr>
+    <tr><td>大阪↔京都</td><td>2/27 07:20 去、20:30 回</td><td>JR 新快速約 30 分鐘；或阪急／京阪</td><td>依區間票價</td><td>去程為趕 08:30 清水寺需搭早班；回程可 JR（京都站→大阪站）或阪急河原町→梅田。</td></tr>
+    <tr><td>京都市區</td><td>2/27</td><td>京都站→清水寺搭計程車（分3台）；東山步行串點；錦市場→烏丸御池（元庵）搭烏丸線；四条→京都站搭烏丸線</td><td>依區間</td><td>11 人分乘計程車；下午在四条・烏丸御池一帶移動，注意元庵茶房 17:00 L.O.。</td></tr>
+    <tr><td>送機</td><td>2/28 16:00</td><td>飯店→關西機場，包車</td><td>已安排</td><td>回程 CI177，抵高雄 22:45；起飛時間請再核對，確認是否充裕。</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+ <div class="cards">
+  <div class="info-card"><h4>ICOCA 交通卡</h4><p>可用於多數大眾運輸及部分商店；勝尾寺巴士不收現金，市場、小店及部分寺社仍可能需要現金。</p></div>
+  <div class="info-card"><h4>11 人團體移動</h4><p>市區建議拆成 2–3 組；搭計程車需分車，預留等候及集合時間。</p></div>
+ </div>
+</section>
+
+<section id="notes" class="page">
+ <div class="section-head"><div><div class="kicker">TRAVEL CHECKLIST</div>
+  <h2>行前提醒</h2><p class="desc">① 入境前準備　② 行程重點提醒　③ 在地生活與乘車規則。未確認資訊不自行推測，以官方公告為準。</p></div></div>
+
+ <div class="panel"><h3>① 入境前：要填什麼、準備什麼</h3>
+  <div class="sub">要填的</div>
+  <ul class="checklist">
+   <li><b>Visit Japan Web（入境審查＋海關申報）：</b>非強制，但建議出發前完成，會得到一組合併的 QR Code，可用關西機場的自助通關機，比紙本快。11 人可在同一帳號用「同行家人」功能一起登錄；QR Code 先截圖存手機，避免機場網路壅塞。若沒填，仍可入境，但要填紙本入境卡與海關申報書並走人工櫃檯。</li>
+   <li><b>住宿資料：</b>填寫時需要住宿名稱、地址與電話；目前「大阪雷本酒店」正式名稱與地址待確認，請先核對後再填。</li>
+   <li><b>簽證：</b>台灣護照短期停留目前免簽，以日本官方公告為準。</li>
+  </ul>
+  <div class="sub">要帶的</div>
+  <ul class="checklist">
+   <li><b>護照：</b>確認效期足夠，並備影本或照片。</li>
+   <li><b>機票與日期：</b>行程為 2027/2/24–2/28；去程 CI166 10:45 抵達；回程 CI177，16:00 飯店出發、抵高雄 22:45；起飛時間請再核對，確認 16:00 出發是否充裕。</li>
+   <li><b>團體人數：</b>以 11 人同行規劃；D2 車型為 14 人座。若人數變動，需重算車型、餐廳座位及計程車數量。</li>
+   <li><b>保險與緊急：</b>確認旅平險／不便險及海外醫療保障；保存飯店地址、司機與同行者聯絡資訊。</li>
+   <li><b>現金與支付：</b>準備少量日圓現金；小店、市場及部分寺社可能不接受信用卡。信用卡海外手續費、ICOCA 儲值方式先確認。</li>
+   <li><b>網路：</b>eSIM／SIM 卡或 Wi-Fi 分享器；11 人建議分組共用，避免全部依賴一台。</li>
+   <li><b>電器與行李：</b>日本電壓 100V，確認電器標示支援電壓與插頭；行動電源、鋰電池須手提，並確認航空公司限制；液體手提規定另查航空公司公告。</li>
+   <li><b>藥品：</b>常備藥與個人處方藥放原包裝；部分感冒藥含日本管制成分，攜帶前先確認。</li>
+  </ul>
+  <div class="sub">購物與回程</div>
+  <ul class="checklist">
+   <li><b>免稅購物（2026/11 起新制）：</b>結帳時先付含稅價，攜帶護照，保留收據與商品，回程在機場辦理退稅，可能需出示商品；2/28 請預留機場時間。確認店家是否為免稅店、單店 ¥5,000 以上門檻及台灣入境規範，以官方公告為準。</li>
+   <li><b>回台灣入境：</b>肉類製品、新鮮蔬果等受檢疫限制，購買前先確認。</li>
+   <li><b>資料時效：</b>2027 年實際營業時間、票價、交通班次、纜車與船班以官方公告為準。</li>
+  </ul>
+ </div>
+
+ <div class="panel"><h3>② 行程重點提醒</h3>
+  <ol class="notice-list">
+   <li><b>D1 抵達日：</b>入境、行李及交通可能延誤；12:00 抵達飯店放行李後原地解散，15:00 起可 Check-in，19:00 集合吃壽喜燒（11 人務必預約）。下午建議動線由南往北：黑門市場→難波八阪神社→心齋橋→道頓堀，不走回頭路。</li>
+   <li><b>D2 晚餐（燒肉待定）：</b>回到大阪約 16:00–18:00，建議 19:00 用餐；11 人先訂位，確認肉量、包廂與取消規則，店名確定後再補到行程。</li>
+   <li><b>D2 冬季路況：</b>伊根、天橋立、美山 2 月可能降雪結冰；出發前一週確認道路、雪胎／雪鏈、纜車、船班及取消規則。</li>
+   <li><b>D2 行程取捨：</b>三景點 10 小時偏緊湊；遇雪或塞車時優先保留伊根與天橋立，美山視時間決定。</li>
+   <li><b>天橋立展望台：</b>View Land 位於南側，傘松公園位於北側；需先選定一處，兩處纜車位置不同。</li>
+   <li><b>D3 勝尾寺（意願者同行）：</b>先統計人數；08:00 出發，建議 9:00 前到箕面萱野站排隊，巴士班次少、不收現金（需 ICOCA），人多時備案計程車。其他人留在市區自由活動，13:30 在梅田集合。下午落後時，先略過大阪天滿宮與天神橋筋後半段，確保 19:00 蟹かに城（選擇性，想吃的先統計並一起訂位）。</li>
+   <li><b>D5 退房：</b>11:00 前退房；先詢問飯店行李寄放到 15:30 的規則與費用，護照、免稅品、易碎品隨身，16:00 準時送機。</li>
+  </ol>
+  <details class="more"><summary>其他行程備註（D4 京都、訂位）</summary>
+   <ol class="notice-list" style="margin-top:8px">
+    <li><b>京都清水寺：</b>依寺方正式入口指示；部分地圖導航可能導向非正式入口。東山坡道、階梯及石板路多，穿防滑鞋。</li>
+    <li><b>D4 時間與動線：</b>07:20 搭 JR、08:00 搭計程車到清水寺；順序為清水寺→GOKAGO→二三年坂→祇園→錦市場→元庵→YUGEN→京都站，以東向西為主。GOKAGO 與 Yugen 營業時間未確認，出發前先查。</li>
+    <li><b>丸久小山園 西洞院店・元庵：</b>官方公告茶房約 10 席，11 人需拆桌或排隊；商店 9:30–18:00、茶房 10:30–17:00（L.O.），休每週三與每月第三週二。2/27 為週六，營業。</li>
+    <li><b>餐廳訂位：</b>壽喜燒與 D4 午餐以 11 人為前提，確認包廂／同桌、套餐、訂金、取消政策及特殊飲食。</li>
+   </ol>
+  </details>
+ </div>
+
+ <div class="panel"><h3>③ 在地生活與乘車重要規則</h3>
+  <div class="sub">🚆 電車・地鐵</div>
+  <ul class="checklist">
+   <li><b>排隊與上下車：</b>站在黃線後，依地面標示排隊，先下後上。</li>
+   <li><b>車廂禮儀：</b>手機調成靜音、不要講電話；背包前背或放腳邊，大行李避開尖峰。</li>
+   <li><b>女性專用車：</b>部分路線尖峰時段設有，上車前看標示。</li>
+   <li><b>手扶梯：</b>大阪習慣站右側、左側讓趕路的人，京都與其他地區依現場標示或跟著當地人。</li>
+   <li><b>IC 卡（ICOCA）：</b>不同鐵道公司會分別計費，離站時自動結算；出站前看出口指示牌，避免走錯出口；廁所多在閘門內，要先上。</li>
+   <li><b>11 人集合：</b>先約定車廂與出站出口，走散時在閘門外集合。</li>
+  </ul>
+  <div class="sub">🚌 巴士</div>
+  <ul class="checklist">
+   <li><b>京都市巴士：</b>一般路線從後門上、前門下，下車時付款或刷卡；平坦區間單程約 ¥230（以官方公告為準）；觀光急行巴士（EX100／EX101）改為前門上車付款。</li>
+   <li><b>大阪市巴士：</b>後門上、前門下車付款；官方指引提醒上車時不用刷卡。</li>
+   <li><b>共通規則：</b>先確認路線號碼與目的地；下車前按鈕；備 ¥1,000 鈔票或零錢，換零錢要放進找零機，不是投幣口。</li>
+   <li><b>京都巴士很擠：</b>尖峰與旺季易客滿，長距離改搭地鐵較穩，東山以步行串點。</li>
+  </ul>
+  <div class="sub">🚕 計程車</div>
+  <ul class="checklist">
+   <li><b>車門：</b>後座左側車門由司機自動開關，不要自己拉。</li>
+   <li><b>人數：</b>一般計程車多為 4 人座，11 人通常需分 3 台；先約定目的地、集合點與回報方式。</li>
+   <li><b>小費：</b>不需要。</li>
+  </ul>
+  <div class="sub">🍜 餐廳與購物</div>
+  <ul class="checklist">
+   <li><b>小費：</b>日本沒有給小費文化；部分居酒屋會收「お通し」桌邊小菜費，屬正常費用。</li>
+   <li><b>邊走邊吃：</b>錦市場、祇園等觀光區不少地方不建議邊走邊吃，請在店家附近吃完。</li>
+   <li><b>垃圾：</b>街上垃圾桶少，請自行帶回飯店或在店家處理。</li>
+   <li><b>營業時間：</b>部分店家關門較早（如錦市場內的店多在傍晚前收店），尤其京都，行程排後段的店要提早確認。</li>
+   <li><b>排隊與訂位：</b>熱門店請排隊，不插隊；11 人建議分桌或先訂位，遲到太久可能被取消。</li>
+  </ul>
+  <div class="sub">⛩ 寺社與街區</div>
+  <ul class="checklist">
+   <li><b>寺社：</b>保持安靜，看清楚禁止拍照標示；神社參拜依現場指示。</li>
+   <li><b>祇園：</b>尊重私人道路與禁止攝影標示，不追拍藝伎、舞妓。</li>
+   <li><b>菸與步行：</b>街上多有禁菸區，只在吸菸區吸菸；日本靠左通行，過馬路遵守號誌，注意自行車。</li>
+   <li><b>緊急：</b>警察 110、火災與救護 119；保存同行者與飯店聯絡方式。</li>
+  </ul>
+ </div>
+
+ <div class="panel">
+  <h3>官方與參考來源</h3>
+  <p><a href="https://services.digital.go.jp/" target="_blank" rel="noopener">Visit Japan Web 官方入口 ↗</a></p>
+  <p><a href="https://www.kiyomizudera.or.jp/en/location/" target="_blank" rel="noopener">清水寺官方交通與開放資訊 ↗</a></p>
+  <p><a href="https://kyoto.travel/en/getting-around/comfortable-access-to-higashiyama-kiyomizu-dera-temple/" target="_blank" rel="noopener">京都市官方東山交通建議 ↗</a></p>
+  <p><a href="https://www.viewland.jp/en/" target="_blank" rel="noopener">天橋立 View Land 官方網站 ↗</a></p>
+  <p><a href="https://www.kyoto.travel/en/areas/gion-kiyomizu/" target="_blank" rel="noopener">京都官方祇園清水區旅遊資訊 ↗</a></p>
+ </div>
+
+</section>
+</main>
+
+<footer class="footer">
+ <div class="wrap">
+  <strong>JAPAN · OSAKA & KYOTO 2027</strong>
+  <p>2027.02.24 — 02.28 ｜ Five Days, Four Nights</p>
+  <p>本網站依行程 Excel 整理。地址、營業時間及尚未確認事項均以待確認標示；實際資訊以出發前官方公告為準。</p>
+ </div>
+</footer>
+
+<script>
+/* item: [時間, 名稱, 活動, 停留, 交通, 備註, 地圖關鍵字, 地址(選填), 營業時間(選填), 新增(選填)] */
+const events = [
+{d:1,date:"2/24（三）",title:"大阪抵達×心齋橋×道頓堀×壽喜燒",summary:"11:30 包車前往飯店，12:00 放行李後原地解散；下午自由活動沿「黑門→難波→心齋橋→道頓堀」由南往北，傍晚順路接 19:00 壽喜燒。",items:[
+["10:45","抵達關西國際機場","入境、領行李","—","已包車 11:30 接機","預留入境延誤緩衝；司機聯絡方式先存手機。","Kansai International Airport"],
+["11:30","包車前往飯店","關西機場→大阪飯店","約50–90分鐘（依路況）","包車","確認行李件數與司機集合點；航班延誤時需通知司機。","Kansai International Airport"],
+["12:00","抵達飯店・放行李・原地解散","寄放行李，之後自由活動","—","包車抵達","15:00 起可 Check-in（逛街途中順路回飯店即可）；飯店正式名稱與地址請再核對。解散前約定 19:00 壽喜燒的集合方式。","大阪雷本酒店 Osaka"],
+["12:30","黑門市場","午餐、邊逛邊吃海鮮／串燒／水果","約1.5小時","依飯店位置步行／Metro／計程車（黑門市場在日本橋站一帶）","午餐直接在市場吃；價格偏觀光化，建議先逛一圈再買。想吃 Dekasan 三明治也在這一帶，見下方想吃的店。","Kuromon Ichiba Market Osaka","待確認：請見 Google Maps","待確認：依各店公告"],
+["14:15","難波八阪神社","獅子殿拍照、參拜","約30–45分鐘","黑門市場→神社：Metro／計程車約10–15分鐘（估算）","神社參拜空間，保持安靜；開放時間以官方為準。","Namba Yasaka Shrine"],
+["15:15","心齋橋筋商店街・心齋橋 PARCO","藥妝、服飾、伴手禮採買","約2小時","難波→心齋橋：御堂筋線 1 站；PARCO 與心齋橋站南改札直結","大國藥妝、松本清、Kokumin 都在此區可比價；想吃的 HARBS 在 PARCO 3F（見下方想吃的店）；各店關門時間不同。","Shinsaibashi-suji Shopping Street Osaka"],
+["17:45","道頓堀・戎橋","黃昏拍照、霓虹夜景","約45–60分鐘","心齋橋筋往南步行約10–15分鐘","人潮多，先約定集合點；天色轉暗時最好看。","Dotonbori Osaka"],
+["19:00","SUKIYAKI FUJIMOTO 壽喜燒晚餐（先訂位）","一同用餐","約1.5–2小時","道頓堀→店家：步行約20分鐘或計程車（依地圖座標約1公里，估算）","11人務必先訂位（19:00），確認同桌／包廂、套餐、素食或飲食禁忌及取消規則；18:40 前出發較從容。","https://www.google.com/maps/place/SUKIYAKI+FUJIMOTO/@34.674759,135.4915024,17z/data=!4m6!3m5!1s0x6000e7007b3830e9:0x8dfe8636de6cf436!8m2!3d34.674759!4d135.496266!16s%2Fg%2F11y3_629nb","待確認：請見 Google Maps 店家資訊","待確認：以店家官方／Google Maps 公告為準"]
+]},
+{d:2,date:"2/25（四）",title:"京都北部郊區漫步一日遊：伊根舟屋×天橋立×美山",summary:"14人座包車 ¥75,000／10小時；三景點同日偏緊湊。",items:[
+["08:00","飯店出發","包車北上","—","14人座包車","確認10小時起算點、超時費、過路費、停車費、冬季設備。","Ine Kyoto Japan"],
+["10:00","伊根舟屋","海灣散步、拍照；可視船班搭遊覽船","約60–75分鐘","包車","漁村是居民生活區，勿擅闖私人住宅／碼頭；船班依天候。","Ine Funaya Kyoto"],
+["12:00","天橋立","展望台／纜車、午餐","約90分鐘","伊根→天橋立約30–40分鐘（依路況）","先確認搭乘 View Land 或傘松公園纜車，兩者位置不同；票價與營運依官方公告。","Amanohashidate View Land"],
+["14:30","美山町茅葺之里","聚落散步、拍照","約60–75分鐘","天橋立→美山約1.5–2小時（估算）","冬季日照短、路面可能積雪；不要逗留過久以免回大阪超時。","Miyama Kayabuki no Sato"],
+["16:00–18:00","返回大阪飯店","車程約1.5–2小時以上","—","包車","路況不佳時以安全為優先，可能延後抵達。","大阪雷本酒店 Osaka"],
+["19:00","晚餐：燒肉（店家待定）","返回大阪後一同用餐","約1.5–2小時","依店家位置步行／計程車","店家待定；返回時間約 16:00–18:00，19:00 用餐較彈性。11人先訂位，確認肉量、包廂、套餐與取消規則；確定店名後我再補上地址與地圖。","Yakiniku Osaka"]
+]},
+{d:3,date:"2/26（五）",title:"自由活動：勝尾寺（意願者）×中崎町×天神橋筋×蟹料理",summary:"上午勝尾寺為意願者同行，其他人留在市區自由活動；13:30 在梅田集合，下午中崎町與天神橋筋由北往南散步，傍晚搭堺筋線到日本橋吃蟹（選擇性）。",items:[
+["08:00","勝尾寺小組（意願者）：飯店出發","地下鉄御堂筋線（直通北大阪急行）往箕面萱野","約45–60分鐘（估算）","Osaka Metro 御堂筋線→箕面萱野站，刷 ICOCA","意願者同行；先統計人數再決定巴士或計程車。備好 ICOCA 餘額（勝尾寺巴士不收現金，據 GLT 資料）。","Minoh-Kayano Station","待確認","—"],
+["09:25","勝尾寺小組：箕面萱野站搭阪急巴士","直達巴士約20分鐘","約20分鐘","8號乘車處；平日班次約 9:10、9:25、10:25…（2024/10 資料，以阪急巴士官方為準）；單程 ¥800","班次少、人多可能一班坐不下：建議 9:00 前到站排隊，或改搭計程車（約20分鐘，每台約 ¥3,000–4,000，估算）。","Minoh-Kayano Station Hankyu Bus Katsuoji"],
+["09:30","留守組：市區自由活動（非必須）","睡晚一點、早午餐、逛街","彈性","依個人位置","不想早起的人可睡晚一點，或去難波、心齋橋逛街、吃甜點；13:30 準時到梅田集合。","Shinsaibashi Osaka"],
+["09:50","勝尾寺小組：勝尾寺","參拜、勝運達摩、境內散步","約1.5–2小時","巴士下車即到","8:00–17:00，受付至閉門前30分；入山料成人 ¥500。境內約8萬坪，山上較冷，穿好走的鞋；回程巴士時刻先查好，備案叫計程車。","Katsuoji Temple Minoh","大阪府箕面市粟生間谷2914-1","8:00–17:00（週六至18:00），無休（據 Rurubu，以官方為準）",1],
+["12:15","勝尾寺小組：返回梅田","巴士回箕面萱野→御堂筋線往梅田","約60–70分鐘（估算）","勝尾寺→箕面萱野巴士約20分，再搭御堂筋線約30–40分到梅田","回程巴士班次未確認，趕不上就改搭計程車；12:15 前確認全員 ICOCA 餘額。","Umeda Station Osaka"],
+["13:30","梅田集合・午餐（兩組會合）","午餐、休息","約1小時","勝尾寺小組搭御堂筋線；留守組依位置前往","先約定集合點與時間；午餐自行分組。可順路買 grenier 梅田店當點心（見下方想吃的店）。","Umeda Osaka restaurants"],
+["14:30","中崎町小巷散步","復古小巷、咖啡店、雜貨小店","約1.5小時","梅田→中崎町步行約10–15分，或谷町線至中崎町站","小店營業日與時間不固定，出發前查目標店家；巷弄窄，建議分小組。","Nakazakicho Osaka","待確認：街區範圍，無單一地址","待確認：依各店公告"],
+["16:15","天神橋筋商店街","邊逛邊吃、日本最長商店街之一","約1–1.5小時","中崎町→天神橋筋六丁目：谷町線約1–2站或步行約20分（估算）；由北往南逛","商店街很長（約2.6公里），不用走完；時間不夠就只逛一段。想吃的 Grill Lamp-tei 在天神橋4丁目一帶。","Tenjinbashisuji Shopping Street Osaka","待確認：街區範圍，無單一地址","待確認：依各店公告",1],
+["17:30","大阪天滿宮（備案）","參拜、學問之神","約30分鐘","天神橋筋商店街南段步行即到","時間不足就略過；神社開放時間待確認，傍晚社務所可能已關。","Osaka Tenmangu Shrine","待確認：請見 Google Maps","待確認：以官方公告為準",1],
+["18:15","前往日本橋","南森町站搭堺筋線到日本橋","約25分鐘（估算）","天滿宮→南森町站步行，再搭堺筋線至日本橋站（約15分）","若落後行程，直接略過天滿宮，在商店街南端上車。","Nipponbashi Station Osaka"],
+["19:00","蟹かに城 晚餐（選擇性，想吃的一起訂位）","螃蟹料理，全包廂","約2小時","日本橋站5號出口步行約5分鐘","預算約 ¥10,000／人（Savor Japan 資料，螃蟹依時價）。先統計想吃的人數與飲食禁忌，用官方網頁表單一次訂位；確認套餐內容、取消規則與包廂是否容納全員。","Kani Kani Jo 蟹かに城 日本橋2-6-15 Osaka","大阪府大阪市中央區日本橋2-6-15","16:00–23:30（L.O. 22:30），無公休日（據 Savor Japan，以官方為準）",1]
+]},
+{d:4,date:"2/27（六）",title:"京都東山回味一日遊：清水寺×清水坂×祇園×抹茶採買",summary:"07:20 搭早班 JR 先去清水寺避開人潮；動線由東向西：清水寺→GOKAGO→二三年坂→祇園→錦市場→丸久小山園元庵→YUGEN，最後搭地鐵到京都站吃飯、20:30 搭 JR 回大阪。",items:[
+["07:20","出發搭 JR 前往京都","大阪→京都，早班避開人潮","約30分鐘（JR新快速）","JR 大阪站→京都站約30分；若飯店在難波，需提早約20–30分鐘到大阪站","07:20 已在月台較穩；11人約定車廂與出口，備好 ICOCA。","Osaka Station to Kyoto Station"],
+["08:00","京都站→清水寺","計程車（建議分3台）或巴士","約15–25分鐘","京都站搭計程車；或巴士至五条坂／清水道，再步行上坡約10分鐘","早晨路況佳，計程車最順；若搭巴士，等車時間不好抓，可能延到 08:45 前後到寺。","Kyoto Station to Kiyomizu-dera"],
+["08:30","清水寺","參觀本堂、清水舞台，早晨人少","約60–90分鐘","—","官方資訊：清水寺通常06:00開門，閉門時間依季節／活動變動；官網提醒地圖可能導到非正式入口。","Kiyomizu-dera Kyoto"],
+["10:00","GOKAGO","順路造訪（清水寺與三年坂之間）","約30–40分鐘","清水寺→店家：步行約5–10分鐘（估算）","依地圖座標位於清水寺與三年坂之間；類型與營業時間請在地圖確認，11人需先確認可否同時入座。","https://www.google.com/maps/place/GOKAGO/@34.845369,135.4752059,11z/data=!4m6!3m5!1s0x60010993585385fb:0x8ab6b1790a1097d6!8m2!3d34.9956509!4d135.7818524!16s%2Fg%2F11kk131yj5","待確認：請見 Google Maps 店家資訊","待確認：以店家官方／Google Maps 公告為準",1],
+["10:45","清水坂・三年坂・二年坂","散步、甜點、陶器與伴手禮","約1小時","步行下坡","石板路與階梯多，避免行李箱；部分店家上午較晚開門，可先拍照走坡道。","Sannenzaka Ninenzaka Kyoto"],
+["11:45","午餐（自理）","京料理／湯豆腐／蕎麥麵等","約1小時","步行","11人建議事先訂位或拆桌；東山中午人多，可提早 11:30 入座。","Higashiyama Kyoto restaurants"],
+["12:50","祇園・花見小路／祇園白川","街區散步","約40–50分鐘","二年坂→祇園步行約15–20分鐘（估算）","尊重私人道路與禁止攝影標示；勿追拍藝伎／舞妓。","Hanamikoji Gion Kyoto"],
+["13:40","錦市場","京都的廚房，邊逛邊吃小吃","約60分鐘","祇園→錦市場：沿四条通步行約15–20分鐘（估算）","多數店家傍晚前收店，所以排在下午前段；人潮擁擠，11人約定集合點，部分區域不建議邊走邊吃。","Nishiki Market Kyoto","待確認：街區範圍，無單一地址","待確認：依各店公告（多數店家傍晚前收店）",1],
+["15:00","丸久小山園 西洞院店・茶房「元庵」","抹茶甜點、品茶、購買茶品","約60–75分鐘","錦市場→元庵：地鐵烏丸線四条→烏丸御池，再步行約6分鐘（約15–20分鐘，估算）；或計程車","茶房約10席，11人需拆桌或排隊，每組約停留1小時；茶房 L.O. 17:00，15:00 前後入場最穩。2/27 為週六，營業（官方休日：每週三、每月第三週二）。","Marukyu Koyamaen Nishinotoin Sabo Moto-an Kyoto","京都市中京區西洞院通御池下ル西側（烏丸御池站4-1出口步行約6分）","商店 9:30–18:00；茶房 10:30–17:00（L.O.）；休：每週三、每月第三週二（官方公告，以官網為準）",1],
+["16:30","YUGEN","抹茶／焙茶拿鐵、挑選陶碗","約45–60分鐘","元庵→錦市場南側：地鐵烏丸線烏丸御池→四条，再步行（估算約15–20分鐘）","位於錦市場南側一帶（Wanderlog 資料），營業時間待確認；若 Yugen 離錦市場前段較近，可在 13:40 逛錦市場時順路先去，避免回頭。","Yugen Nishiki Market Kyoto","待確認：請見 Google Maps","待確認：以官方／Google Maps 公告為準",1],
+["17:45","前往京都車站","地鐵烏丸線（四条→京都站）","約10–15分鐘","烏丸線約數站，步行與轉乘合計約15分鐘（估算）","11人先約好集合點，順便查晚餐店家等位狀況。","Kyoto Station"],
+["18:15","晚餐（自理）・京都站採買","伊勢丹／Porta／茶店晚餐與最後採買","約2小時","步行","可看中村藤吉京都站店（熱門時段排隊）；抹茶、伴手禮最後採買，冷藏品先確認保存。","Kyoto Station"],
+["20:30","JR 返回大阪（彈性）","京都站→大阪站","約30分鐘","JR新快速；若住難波再轉 Metro／計程車","確認末班車時間，抵達飯店後群組回報。","Kyoto Station to Osaka Station"]
+]},
+{d:5,date:"2/28（日）",title:"退房・最後採買・返程：關西 ✈️ 高雄小港",summary:"11:00 前退房並寄放行李，白天在大阪市區自由活動與最後採買，15:30 回飯店取行李，16:00 包車送機。",items:[
+["09:00","飯店早餐／整理行李","早餐、打包","彈性","—","前一晚先打包；避免排遠距離景點。","Namba Osaka"],
+["10:30","退房、寄放行李","11:00 前退房","約30分鐘","—","詢問飯店能否寄放行李到 15:30，確認規則與費用。護照、退稅商品、貴重物品隨身。","大阪雷本酒店 Osaka"],
+["11:00","自由活動・最後採買（建議大阪市區）","免稅購物、藥妝、伴手禮、午餐","約4小時","步行／Metro／計程車","建議動線：日本橋（電器、藥妝）→難波→心齋橋，最後回飯店順路；午餐可看下方想吃的店。分組行動，約定 15:30 回飯店。生鮮與肉類製品帶回台灣前確認檢疫；退稅新制：先付含稅價，機場辦理。","Namba Osaka"],
+["15:30","返回飯店取行李、集合","清點人數、行李、護照","約30分鐘","步行／計程車","確認全員、行李件數、退稅商品；16:00 準時上車。","大阪雷本酒店 Osaka"],
+["16:00","飯店→關西機場","包車送機（回程 CI177，抵高雄 22:45）","依路況約50–90分鐘以上","包車","起飛時間請再核對，確認 16:00 出發是否符合報到與退稅所需時間。","Kansai International Airport"]
+]}
+];
+
+const daysEl=document.getElementById("days");
+
+const wish={
+1:[
+{n:"HARBS 心齋橋 PARCO 店（3F）",a:"心齋橋 PARCO",d:"蛋糕與水果千層，與心齋橋站南改札直結。",t:"第三方資料顯示 11:00–20:00（以官方為準）；地址：大阪市中央區心齋橋筋1-8-3。順路：15:15–17:15 逛心齋橋時安排，11 人建議拆桌或錯開入座，是否可預約待確認。",q:"HARBS Shinsaibashi PARCO Osaka"},
+{n:"こんなにデカいサンドイッチは反則だ（Dekasan Sandwich）",a:"日本橋・瓦屋町",d:"超大尺寸三明治專賣店，「ぷわぷわ玉子サンド」寬約 10 公分；人氣最高的肉類三明治約 ¥3,200，平均客單價約 ¥1,500。",t:"11:00–18:00、無休（日食新聞 2026 年報導）；只有 11 席、常排隊，11 人建議外帶或分批。請確認這家就是你說的 Dekasan。順路：12:30 黑門市場前後。",q:"大阪市中央区瓦屋町3-5-17 こんなにデカいサンドイッチは反則だ"}
+],
+3:[
+{n:"grenier 梅田店",a:"梅田（阪急グランドビル 1F）",d:"可拿著吃的千層酥聞名（北浜店報導的招牌是ミルフィーユ ブリュレ）；梅田為本店。",t:"地址：大阪市北區角田町8-47（距阪急梅田約 126 公尺，Tabelog）；營業時間待確認。順路：13:30 梅田集合時外帶當點心。",q:"grenier 大阪市北区角田町8-47 阪急グランドビル"},
+{n:"グリルらんぷ亭 Grill Lamp-tei（歐姆蛋漢堡排）",a:"天神橋4-6-15",d:"洋食老店，漢堡排、歐姆蛋包飯、炸物套餐；位於天神橋筋商店街一帶，順路。",t:"約 11:00–22:00（L.O. 21:00，網友貼文資料，以店家為準）；約 20 席、不可預約，不收信用卡與電子支付，備足現金。11 人要分 3 小組，避開尖峰。建議 16:15 逛天神橋筋時當作較早的晚餐，19:00 還要吃蟹，量不要點太多。",q:"グリルらんぷ亭 大阪市北区天神橋4-6-15"},
+{n:"關東煮（店家待定）",a:"梅田／日本橋一帶",d:"還沒指定店家，你想吃哪一間告訴我，我再補上地址、營業時間與地圖。",t:"順路選擇：13:30 梅田午餐，或 18:15 到日本橋前後。",q:""}
+],
+5:[
+{n:"月盜（玉子燒定食）",a:"船場・德井町（谷町四丁目一帶）",d:"午餐名物是玉子燒（だし巻き）定食，切開有半熟蛋黃流出；Savor Japan 資料：¥1,000（含稅），附小菜、生魚片、味噌湯。夜晚是居酒屋。",t:"地址：大阪市中央區德井町1-4-10 イースタン船場ビル 1F；營業時間與公休待確認。可當作 D5 午餐，12:00 前後前往，11 人建議拆桌或先查是否接受預約。",q:"月盗 大阪市中央区徳井町1-4-10"}
+]};
+function wishHTML(d){
+ const w=wish[d]; if(!w) return "";
+ return `<div class="wish"><h4>🍴 想吃的店（順路可加碼）</h4>`+w.map(x=>`<div class="wish-item"><b>${x.n}</b><span class="area">${x.a}</span><p>${x.d}</p><p>${x.t}</p>${x.q?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.q)}" target="_blank" rel="noopener">🟢 Google Maps 導航</a>`:""}</div>`).join("")+`</div>`;
+}
+const dayTag={1:["抵達日・體力優先","blue"],2:["冬季路況需確認","red"],3:["自由活動日・勝尾寺為意願者","gold"],4:["元庵茶房座位少，11人需拆桌","gold"],5:["11:00 退房・返程日","red"]};
+const chipNames={1:"D1 抵達",2:"D2 北部包車",3:"D3 自由活動",4:"D4 京都",5:"D5 返程"};
+daysEl.innerHTML=events.map(day=>`
+ <section class="day-block" data-day="${day.d}">
+  <div class="day-title">
+   <h3>Day ${day.d}｜${day.date} ${day.title}</h3>
+   <p>${day.items.length} 個行程節點</p>
+   ${dayTag[day.d]?`<span class="dtag ${dayTag[day.d][1]}">${dayTag[day.d][0]}</span>`:""}
+  </div>
+  <div class="day-summary">${day.summary}</div>
+  <div class="event-list">
+   ${day.items.map(item=>`
+    <details class="event${item[9]?" new":""}">
+     <summary>
+      <span class="time">${item[0]}</span>
+      <span><span class="event-name">${item[1]}${item[9]?'<span class="tag">新增</span>':""}</span>
+      <span class="event-place">${item[2]}</span></span>
+      <span class="toggle" aria-hidden="true"></span>
+     </summary>
+     <div class="event-detail">
+      <div class="detail-grid">
+       <div class="detail"><b>建議停留</b><p>${item[3]}</p></div>
+       <div class="detail"><b>交通方式／預估車程</b><p>${item[4]}</p></div>
+       <div class="detail full"><b>備註與注意事項</b><p>${item[5]}</p></div>
+       <div class="detail"><b>地址</b><p class="${item[7]&&!item[7].startsWith("待確認")?"":"pending"}">${item[7]||"待確認：Excel 未提供完整地址"}</p></div>
+       <div class="detail"><b>營業時間</b><p class="${item[8]&&!item[8].startsWith("待確認")?"":"pending"}">${item[8]||"待確認：依店家／設施官方公告"}</p></div>
+       <div class="detail full"><b>推薦特色</b><p>${item[2]}</p></div>
+      </div>
+      <a class="map-link" href="${item[6].startsWith('http')?item[6]:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(item[6])}" target="_blank" rel="noopener">🟢 Google Maps 導航</a>
+     </div>
+    </details>`).join("")}
+  </div>
+  ${wishHTML(day.d)}
+ 
+ </section>`).join("");
+
+const chipsEl=document.getElementById("chips");
+chipsEl.innerHTML='<button class="chip active" data-d="all">全部天數</button>'+events.map(d=>`<button class="chip" data-d="${d.d}">${chipNames[d.d]}</button>`).join("");
+chipsEl.addEventListener("click",e=>{
+ const c=e.target.closest(".chip"); if(!c) return;
+ chipsEl.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===c));
+ document.querySelectorAll(".day-block").forEach(b=>b.style.display=(c.dataset.d==="all"||b.dataset.day===c.dataset.d)?"":"none");
+});
+
+document.querySelectorAll(".nav button").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById(btn.dataset.page).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+ });
+});
+
+document.getElementById("expandAll").addEventListener("click",()=>{
+ document.querySelectorAll("#itinerary details.event").forEach(c=>c.open=true);
+});
+document.getElementById("collapseAll").addEventListener("click",()=>{
+ document.querySelectorAll("#itinerary details.event").forEach(c=>c.open=false);
+});
+
+const hot=[
+{c:"大阪",t:"餐廳",n:"美津の Mizuno（御好燒）",a:"道頓堀",d:"大阪老牌御好燒名店，食材多來自黑門市場。",tip:"座位少、常排隊；公休日為週四（2/24、2/26 皆營業）。適合 D1 道頓堀或 D5 午餐。",q:"Okonomiyaki Mizuno Dotonbori Osaka"},
+{c:"大阪",t:"餐廳",n:"串かつ だるま（串炸）",a:"新世界／道頓堀",d:"百年左右歷史的串炸老店，招牌是特製醬汁，二度沾醬禁止。",tip:"新世界總店不收信用卡，需備現金。適合 D1 道頓堀。",q:"Kushikatsu Daruma Shinsekai Osaka"},
+{c:"大阪",t:"餐廳",n:"今井 道頓堀本店（狐狸烏龍麵）",a:"道頓堀",d:"以關西風高湯烏龍麵聞名，狐狸烏龍麵是代表。",tip:"適合 D1 道頓堀，用餐時間較快，分桌方便。",q:"Dotonbori Imai Honten Osaka"},
+{c:"大阪",t:"餐廳",n:"章魚燒 Takoyaki Doraku WANAKA",a:"難波・心齋橋・道頓堀",d:"在難波、心齋橋、道頓堀各有分店，逛街順路。",tip:"適合邊逛邊吃；各分店營業時間待確認。",q:"Takoyaki Doraku WANAKA Namba Osaka"},
+{c:"大阪",t:"餐廳",n:"つるとんたん 宗右衛門町店（大碗烏龍麵）",a:"道頓堀・宗右衛門町",d:"以超大碗烏龍麵與創意配料出名。",tip:"適合 D1 道頓堀一帶；分店多，營業時間待確認。",q:"Tsurutontan Soemoncho Osaka"},
+{c:"大阪",t:"甜點",n:"りくろーおじさんの店 難波本店（起司蛋糕）",a:"難波",d:"現烤微晃動的起司蛋糕，葡萄乾藏在底部，伴手禮也適合。",tip:"難波站步行約 2 分鐘；現烤時間常排隊，D1 或 D5 採買皆順路。",q:"Rikuro Ojisan no Mise Namba Honten"},
+{c:"京都",t:"咖啡",n:"% Arabica 京都東山",a:"東山・八坂之塔旁",d:"簡約白色咖啡吧，是京都最具代表性的觀光咖啡店之一。",tip:"約 8:00–18:00（官方為準）；站立式、排隊 20–60 分鐘常見。適合 D4 清水寺到祇園之間。",q:"% Arabica Kyoto Higashiyama"},
+{c:"京都",t:"咖啡",n:"Smart Coffee（スマート珈琲店）",a:"寺町通・河原町",d:"1930 年代起的老喫茶店，招牌是厚鬆餅與早餐套餐。",tip:"早午餐時段人多；公休日待確認。適合 D4 河原町時段。",q:"Smart Coffee Kyoto Teramachi"},
+{c:"京都",t:"咖啡",n:"イノダコーヒ 本店（Inoda Coffee Honten）",a:"堺町通・烏丸御池",d:"京都老牌咖啡館，以「京都風」濃郁咖啡與早餐聞名。",tip:"懷舊氛圍、座位較多，11 人較易拆桌。適合 D4 河原町／四条一帶。",q:"Inoda Coffee Honten Kyoto"},
+{c:"京都",t:"甜點",n:"一保堂茶舗 喫茶室「嘉木」",a:"寺町通・京都市役所前",d:"創業 1717 年的茶舖附設茶室，可品嚐抹茶與玉露。",tip:"座位有限，熱門時段需候位；也可順便買茶葉。適合 D4 河原町北側。",q:"Ippodo Tea Kyoto Main Store Kaboku Tea Room"},
+{c:"京都",t:"甜點",n:"茶寮都路里 祇園本店",a:"祇園・四条通",d:"抹茶百匯與抹茶蕎麥麵的人氣名店。",tip:"傍晚前常有人排隊；適合 D4 祇園午後。",q:"Saryo Tsujiri Gion Main Store Kyoto"},
+{c:"京都",t:"甜點",n:"鍵善良房 四条本店（葛切）",a:"祇園・四条",d:"傳統和菓子老舖，附茶室可享用葛切與抹茶。",tip:"座位有限、營業日待確認；適合 D4 祇園時段，需先查是否有公休。",q:"Kagizen Yoshifusa Gion Kyoto"},
+{c:"京都",t:"餐廳",n:"Tiger Gyoza 河原町店（餃子）",a:"河原町",d:"以餃子聞名的平價餐廳，價格親民。",tip:"適合 D4 河原町晚餐前後；11 人建議分桌或避開尖峰。",q:"Tiger Gyoza Kawaramachi Kyoto"}
+];
+const hotList=document.getElementById("hotList"),hotChips=document.getElementById("hotChips");
+const hotF={all:()=>true,"大阪":x=>x.c==="大阪","京都":x=>x.c==="京都","咖啡甜點":x=>x.t!=="餐廳","餐廳":x=>x.t==="餐廳"};
+function renderHot(k){hotList.innerHTML=hot.filter(hotF[k]).map(x=>`<div class="info-card"><span class="pill">${x.c}・${x.t}</span> <span class="pill">${x.a}</span><h4>${x.n}</h4><p>${x.d}</p><p>${x.tip}</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.q)}" target="_blank" rel="noopener">🟢 Google Maps 導航</a></div>`).join("");}
+hotChips.innerHTML=Object.keys(hotF).map((k,i)=>`<button class="chip${i?"":" active"}" data-k="${k}">${k==="all"?"全部（"+hot.length+"）":k}</button>`).join("");
+hotChips.addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;hotChips.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===c));renderHot(c.dataset.k);});
+renderHot("all");
+</script>
+</body>
+</html>
